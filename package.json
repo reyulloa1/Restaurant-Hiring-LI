@@ -1,0 +1,16 @@
+{
+  "name": "restaurant-hiring-li",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "client",
+    "server",
+    "shared"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace shared && npm run build --workspace server && npm run build --workspace client",
+    "dev": "npm run dev --workspace server",
+    "start": "npm run start --workspace server",
+    "typecheck": "npm run typecheck --workspace shared && npm run typecheck --workspace server && npm run typecheck --workspace client"
+  }
+}

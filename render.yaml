@@ -1,0 +1,40 @@
+services:
+  - type: web
+    runtime: node
+    name: restaurant-hiring-li
+    plan: starter
+    region: oregon
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SERVER_PORT
+        value: 10000
+      - key: VITE_RESTAURANT_NAME
+        value: Restaurant Hiring Hub
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_JWT_SECRET
+        sync: false
+      - key: SUPABASE_RESUME_BUCKET
+        value: resumes
+      - key: EMAIL_PROVIDER
+        value: resend
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM_ADDRESS
+        sync: false
+      - key: RESTAURANT_NAME
+        value: Restaurant Hiring Hub
+      - key: AUTO_SEND_APPLICATION_RECEIVED
+        value: false
+      - key: CONTACT_EMAIL
+        sync: false
+      - key: CONTACT_PHONE
+        sync: false
